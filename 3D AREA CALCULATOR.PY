@@ -1,29 +1,83 @@
-#cuboid AREA CALCULATION
-import time 
+import time
+import math
 print("HI")
-print("I WILL CALCULATE OF 2 3D SHAPES AREA FOR YOU")
-time.sleep(3)
-height1 =  int(input("pls tell hight length of cuboid after equal to sign === "))
+print("I WILL CALCULATE AREA AND VOLUME OF 3D SHAPES FOR YOU")
 time.sleep(2)
-breath1 = int(input("pls tell breath length of cuboid after equal to sign === "))
+print("\nChoose a shape:")
+print("1. Cuboid")
+print("2. Cube")
+print("3. Sphere")
+print("4. Cone")
+print("5. Cylinder")
+choice = input("\nEnter your choice (1-5): ")
+if choice == "1":
+    print("\n--- CUBOID ---")
+    height = float(input("Enter height of cuboid = "))
+    breadth = float(input("Enter breadth of cuboid = "))
+    length = float(input("Enter length of cuboid = "))
+    time.sleep(1)
+    print("\nCalculating cuboid surface area...")
+    area = 2 * (length * breadth + breadth * height + length * height)
+    print("Surface Area =", area)
+    time.sleep(1)
+    print("Calculating cuboid volume...")
+    volume = length * breadth * height
+    print("Volume =", volume)
+    
+elif choice == "2":
+    print("\n--- CUBE ---")
+    side = float(input("Enter side length of cube = "))
+    time.sleep(1)
+    print("\nCalculating cube surface area...")
+    area = 6 * side * side
+    print("Surface Area =", area)
+    time.sleep(1)
+    print("Calculating cube volume...")
+    volume = side ** 3
+    print("Volume =", volume)
+
+elif choice == "3":
+    print("\n--- SPHERE ---")
+    radius = float(input("Enter radius of sphere = "))
+    time.sleep(1)
+    print("\nCalculating sphere surface area...")
+    area = 4 * math.pi * radius * radius
+    print("Surface Area =", round(area, 2))
+    time.sleep(1)
+    print("Calculating sphere volume...")
+    volume = (4/3) * math.pi * radius ** 3
+    print("Volume =", round(volume, 2))
+
+elif choice == "4":
+    print("\n--- CONE ---")
+    radius = float(input("Enter radius of cone = "))
+    height = float(input("Enter height of cone = "))
+    slant_height = math.sqrt(radius**2 + height**2)
+    time.sleep(1)
+    print("\nCalculating cone surface area...")
+    area = math.pi * radius * (radius + slant_height)
+    print("Surface Area =", round(area, 2))
+    time.sleep(1)
+    print("Calculating cone volume...")
+    volume = (1/3) * math.pi * radius**2 * height
+    print("Volume =", round(volume, 2))
+
+elif choice == "5":
+    print("\n--- CYLINDER ---")
+    radius = float(input("Enter radius of cylinder = "))
+    height = float(input("Enter height of cylinder = "))
+    time.sleep(1)
+    print("\nCalculating cylinder surface area...")
+    area = 2 * math.pi * radius * (radius + height)
+    print("Surface Area =", round(area, 2))
+    time.sleep(1)
+    print("Calculating cylinder volume...")
+    volume = math.pi * radius**2 * height
+    print("Volume =", round(volume, 2))
+
+else:
+    print("\nInvalid choice ")
+    print("Please run the program again and choose between 1-5.")
+
 time.sleep(2)
-length1 = int(input("pls tell lengthof cuboid after equal to sign === "))
-time.sleep(2)
-print("Calculating cuboid area")
-print(2*height1*breath1 + height1*length1 * length1*breath1)
-time.sleep(2)
-print("Calculating cuboid VOLUME")
-print(length1*breath1*height1)
-time.sleep(1)
-#cube AREA CALCULATION
-length2 = int(input("pls tell lenght of cube after equal to sign === "))
-time.sleep(2)
-print("Calculating area of cube")
-print(6*length2*length2)
-time.sleep(1)
-print("Calculating volume of cube")
-print(length2*length2*length2)
-time.sleep(1)
-print("thank u ")
-time.sleep(5)
-exit()
+print("\nThank you")
