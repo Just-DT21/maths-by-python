@@ -1,5 +1,14 @@
 import time
 import math
+def positive_length(prompt):
+    try:
+        value = float(input(prompt))
+    except ValueError:
+        raise SystemExit("Enter a numeric length.")
+    if not math.isfinite(value) or value <= 0:
+        raise SystemExit("Lengths must be positive finite numbers.")
+    return value
+
 print("HI")
 print("I WILL CALCULATE AREA AND VOLUME OF 3D SHAPES FOR YOU")
 time.sleep(2)
@@ -12,9 +21,9 @@ print("5. Cylinder")
 choice = input("\nEnter your choice (1-5): ")
 if choice == "1":
     print("\n--- CUBOID ---")
-    height = float(input("Enter height of cuboid = "))
-    breadth = float(input("Enter breadth of cuboid = "))
-    length = float(input("Enter length of cuboid = "))
+    height = positive_length("Enter height of cuboid = ")
+    breadth = positive_length("Enter breadth of cuboid = ")
+    length = positive_length("Enter length of cuboid = ")
     time.sleep(1)
     print("\nCalculating cuboid surface area...")
     area = 2 * (length * breadth + breadth * height + length * height)
@@ -26,7 +35,7 @@ if choice == "1":
     
 elif choice == "2":
     print("\n--- CUBE ---")
-    side = float(input("Enter side length of cube = "))
+    side = positive_length("Enter side length of cube = ")
     time.sleep(1)
     print("\nCalculating cube surface area...")
     area = 6 * side * side
@@ -38,7 +47,7 @@ elif choice == "2":
 
 elif choice == "3":
     print("\n--- SPHERE ---")
-    radius = float(input("Enter radius of sphere = "))
+    radius = positive_length("Enter radius of sphere = ")
     time.sleep(1)
     print("\nCalculating sphere surface area...")
     area = 4 * math.pi * radius * radius
@@ -50,8 +59,8 @@ elif choice == "3":
 
 elif choice == "4":
     print("\n--- CONE ---")
-    radius = float(input("Enter radius of cone = "))
-    height = float(input("Enter height of cone = "))
+    radius = positive_length("Enter radius of cone = ")
+    height = positive_length("Enter height of cone = ")
     slant_height = math.sqrt(radius**2 + height**2)
     time.sleep(1)
     print("\nCalculating cone surface area...")
@@ -64,8 +73,8 @@ elif choice == "4":
 
 elif choice == "5":
     print("\n--- CYLINDER ---")
-    radius = float(input("Enter radius of cylinder = "))
-    height = float(input("Enter height of cylinder = "))
+    radius = positive_length("Enter radius of cylinder = ")
+    height = positive_length("Enter height of cylinder = ")
     time.sleep(1)
     print("\nCalculating cylinder surface area...")
     area = 2 * math.pi * radius * (radius + height)
